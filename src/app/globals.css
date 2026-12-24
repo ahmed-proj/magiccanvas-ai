@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8f8fb;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #6d28d9;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f0f5;
+  --secondary-foreground: #18181b;
+  --muted: #f1f0f5;
+  --muted-foreground: #62626d;
+  --accent: #ede9fe;
+  --accent-foreground: #4c1d95;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4ec;
+  --input: #dcdce6;
+  --ring: #7c3aed;
+  --radius: 0.75rem;
+  --sidebar: #f3f2f7;
+  --sidebar-border: #e4e4ec;
+  --surface-elevated: #ffffff;
+}
+
+.dark {
+  --background: #09090c;
+  --foreground: #f4f4f7;
+  --card: #111116;
+  --card-foreground: #f4f4f7;
+  --popover: #15151c;
+  --popover-foreground: #f4f4f7;
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --secondary: #1b1b24;
+  --secondary-foreground: #e8e8ef;
+  --muted: #181820;
+  --muted-foreground: #9393a3;
+  --accent: #221a38;
+  --accent-foreground: #c4b5fd;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.11);
+  --ring: #8b5cf6;
+  --sidebar: #0d0d12;
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --surface-elevated: #14141b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Transparency checkerboard for Background Remover output */
+.bg-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+    linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+    linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.dark .bg-checkerboard {
+  background-color: #16161d;
+  background-image:
+    linear-gradient(45deg, #23232e 25%, transparent 25%),
+    linear-gradient(-45deg, #23232e 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #23232e 75%),
+    linear-gradient(-45deg, transparent 75%, #23232e 75%);
+}
+
+/* Subtle studio ambient canvas texture */
+.studio-canvas-grid {
+  background-image: radial-gradient(
+    rgba(124, 58, 237, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+.dark .studio-canvas-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.065) 1px,
+    transparent 1px
+  );
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 140, 160, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 140, 160, 0.45);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.06) 25%,
+    rgba(124, 58, 237, 0.18) 50%,
+    rgba(124, 58, 237, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
